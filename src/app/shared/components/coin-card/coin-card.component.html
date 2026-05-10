@@ -1,0 +1,22 @@
+<mat-card class="card">
+  <div class="head">
+    <img [src]="coin.image" [alt]="coin.name" width="32" height="32" />
+    <div class="title">
+      <strong>{{ coin.name }}</strong>
+      <small>{{ coin.symbol | uppercase }}</small>
+    </div>
+    <button mat-icon-button (click)="fav.toggle(coin.id)" [attr.aria-label]="'Favorito ' + coin.name">
+      <mat-icon>{{ fav.isFavorite(coin.id) ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="price">
+    <span>{{ coin.current_price | currency:'EUR':'symbol':'1.2-2' }}</span>
+    <span [class.up]="coin.price_change_percentage_24h >= 0"
+          [class.down]="coin.price_change_percentage_24h < 0">
+      {{ coin.price_change_percentage_24h | number:'1.2-2' }}%
+    </span>
+  </div>
+
+  <a mat-button color="primary" [routerLink]="['/market', coin.id]">Ver detalle</a>
+</mat-card>

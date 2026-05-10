@@ -1,0 +1,14 @@
+<mat-toolbar color="primary" class="cw-toolbar">
+  <span class="cw-brand">
+    <mat-icon>trending_up</mat-icon>
+    Crypto Watchlist
+  </span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a mat-button routerLink="/market" routerLinkActive="active">Mercado</a>
+  <a mat-button routerLink="/favorites" routerLinkActive="active">Favoritos</a>
+</mat-toolbar>
+
+<main class="cw-content">
+  <router-outlet />
+</main>

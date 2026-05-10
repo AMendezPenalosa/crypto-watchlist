@@ -1,0 +1,44 @@
+@let c = coin();
+
+<a mat-button routerLink="/market" class="back">
+  <mat-icon>arrow_back</mat-icon>
+  Volver al mercado
+</a>
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="40"></mat-spinner></div>
+} @else if (error()) {
+  <p class="err">{{ error() }}</p>
+} @else if (c) {
+  <mat-card class="detail">
+    <div class="head">
+      <img [src]="c.image.large" [alt]="c.name" width="64" height="64" />
+      <div class="title-block">
+        <h2>{{ c.name }} <small>{{ c.symbol | uppercase }}</small></h2>
+        <button mat-stroked-button (click)="fav.toggle(c.id)">
+          <mat-icon>{{ fav.isFavorite(c.id) ? 'star' : 'star_border' }}</mat-icon>
+          {{ fav.isFavorite(c.id) ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
+        </button>
+      </div>
+    </div>
+
+    <ul class="stats">
+      <li><span>Precio actual</span><strong>{{ c.market_data.current_price.eur | currency:'EUR':'symbol':'1.2-2' }}</strong></li>
+      <li><span>Capitalización</span><strong>{{ c.market_data.market_cap.eur | currency:'EUR':'symbol':'1.0-0' }}</strong></li>
+      <li><span>Máximo 24h</span><strong>{{ c.market_data.high_24h.eur | currency:'EUR':'symbol':'1.2-2' }}</strong></li>
+      <li><span>Mínimo 24h</span><strong>{{ c.market_data.low_24h.eur | currency:'EUR':'symbol':'1.2-2' }}</strong></li>
+      <li><span>Variación 24h</span>
+        <strong [class.up]="c.market_data.price_change_percentage_24h >= 0"
+                [class.down]="c.market_data.price_change_percentage_24h < 0">
+          {{ c.market_data.price_change_percentage_24h | number:'1.2-2' }}%
+        </strong>
+      </li>
+    </ul>
+
+    @if (c.links.homepage[0]) {
+      <a mat-button color="primary" [href]="c.links.homepage[0]" target="_blank" rel="noopener">
+        <mat-icon>open_in_new</mat-icon> Sitio oficial
+      </a>
+    }
+  </mat-card>
+}

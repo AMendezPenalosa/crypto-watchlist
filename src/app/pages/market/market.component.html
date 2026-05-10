@@ -1,0 +1,21 @@
+<header class="bar">
+  <h2>Mercado (EUR)</h2>
+  <button mat-stroked-button (click)="refresh()" [disabled]="loading()">
+    <mat-icon>refresh</mat-icon>
+    Refrescar
+  </button>
+</header>
+
+@if (loading()) {
+  <div class="center">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+} @else if (error()) {
+  <p class="err">{{ error() }}</p>
+} @else {
+  <div class="grid">
+    @for (c of coins(); track c.id) {
+      <app-coin-card [coin]="c" />
+    }
+  </div>
+}
